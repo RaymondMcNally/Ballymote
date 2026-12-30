@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bridging the Void · Ballymote</title>
+<meta name="description" content="Project 2, Comm[unity] Spaces: Bridging the Void. A home, a community space and a farmers market on the REG-1 site in Ballymote, Co. Sligo: the five stages, the Stage 2 site analysis mapped to tasks, base drawings and guides. ATU Sligo, ARCT06004.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/contours.css">
+<link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/splash.css">
+<script>
+/* Splash gate: runs before paint so the home page never flashes first. Plays once per browser session;
+   add ?intro to the address to replay it (?intro=laser or ?intro=sweep to choose). See js/splash.js. */
+(function () {
+  var d = document.documentElement, f = /[?&]intro\b/.test(location.search), seen = false;
+  try { seen = sessionStorage.getItem('sitekit-intro') === '1'; } catch (e) { }
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (f || (!seen && !reduce)) {
+    d.classList.add('intro-pending');
+    setTimeout(function () { if (!window.__introStarted) d.classList.remove('intro-pending'); }, 4000);   // safety net
+  }
+})();
+window.SPLASH = { title: 'Bally<em>mote</em>', lede: 'The town, layer by layer.', label: 'Ballymote' };
+</script>
+<script src="js/access.js"></script>
+<style>
+  .stages{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--rule);background:var(--paper)}
+  .stages a,.stages div.stg{display:flex;flex-direction:column;gap:4px;padding:14px 14px 16px;border-right:1px solid var(--rule);color:inherit;text-decoration:none;min-width:0}
+  .stages > :last-child{border-right:0}
+  .stages a:hover{background:var(--bg)}
+  .stages .n{font:500 .7rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+  .stages strong{font-size:1.02rem;line-height:1.2}
+  .stages .d{font:500 .78rem var(--mono);color:var(--muted)}
+  .stages .now{box-shadow:inset 0 4px 0 var(--accent)}
+  @media (max-width:900px){.stages{grid-template-columns:1fr 1fr}.stages > *{border-bottom:1px solid var(--rule)}}
+  @media (max-width:520px){.stages{grid-template-columns:1fr}}
+  .prov{font:500 .72rem var(--mono);color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">Ballymote <span>Bridging the void</span></a>
+    <nav aria-label="Pages">
+      <a href="index.html" class="nav-current" aria-current="page">Start here</a><a href="contours.html">Contours</a><a href="sun.html">Sun &amp; climate</a><a href="kit.html">Model kit</a><a href="model.html">Your model</a><a href="advanced.html">Advanced</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <div class="eyebrow">ARCT06004 Architecture Design Studio 1 · Project 2 · Semester 2</div>
+      <h1>Comm[unity] Spaces: <em>Bridging the Void</em>.</h1>
+      <p class="lede">This semester you'll design a home and a community for displaced families: a multigenerational home, a community outreach space and a farmers market that embraces the town, on the REG-1 regeneration site at Abbey Terrace and Teeling Street in Ballymote. This website follows the project stage by stage. Right now it opens with Stage 2: getting to know the town, its site, and building the group context model together.</p>
+      <p class="onpage"><a href="#stages">The five stages</a> · <a href="#stage2">Stage 2 tasks</a> · <a href="#analyse">What to analyse</a> · <a href="#dossier">Dossier</a> · <a href="#base">Base drawings</a> · <a href="#sdgs">SDGs</a> · <a href="#guides">All guides</a> · <a href="#reading">Reading</a></p>
+    </div>
+    <dl class="dates">
+      <div><dt>Stage 2 brief and site visit</dt><dd>Thu 28 Jan<small>Morning brief, afternoon in Ballymote</small></dd></div>
+      <div><dt>Stage 2 review</dt><dd>Mon 22 Feb<small>10:00 · submission, presentation, formative review</small></dd></div>
+    </dl>
+  </div>
+
+  <section id="stages">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">00 · The project</div>
+        <div>
+          <h2>Five stages, one place</h2>
+          <p>Each stage builds on the last. Stage 1 starts on John Street in Sligo; from Stage 2 the project moves to Ballymote, 24 km south of Sligo, and stays there. The pages for each stage open here as the stage begins.</p>
+        </div>
+      </div>
+      <div class="stages">
+        <a href="stage1.html"><span class="n">Stage 1</span><strong>Dwelling</strong><span>A two-storey home for a multigenerational family, John Street, Sligo.</span><span class="d">18 Jan → 25 Jan</span></a>
+        <a href="#stage2" class="now"><span class="n">Stage 2 · now</span><strong>Site analysis &amp; site model</strong><span>Ballymote, the REG-1 site, the dossier and the group context model.</span><span class="d">28 Jan → 22 Feb</span></a>
+        <a href="precedents.html"><span class="n">Stage 3</span><strong>Precedent study</strong><span>Dwellings in teams, market structures on your own.</span><span class="d">22 Feb → 4 Mar</span></a>
+        <a href="concept.html"><span class="n">Stage 4</span><strong>Concept &amp; site strategy</strong><span>One idea, parti diagrams, a site strategy in plan and section.</span><span class="d">4 Mar → 15 Mar</span></a>
+        <a href="design.html"><span class="n">Stage 5</span><strong>Initial &amp; developed design</strong><span>The home, the community hall and the market, to the final review and portfolio.</span><span class="d">15 Mar → 18 May</span></a>
+      </div>
+      <p class="prov">Dates are provisional: the 2025/26 programme on the same weekdays in 2027. Check each brief when it is issued.</p>
+    </div>
+  </section>
+
+  <section id="stage2">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">01 · Stage 2 · What you hand in</div>
+        <div>
+          <h2>Four pieces of work</h2>
+          <p>A is the A2 site analysis, B the sequence of views, C the A3 research dossier, D your task on the group context model. Each lists the guides on this site that help with it. <span class="pill">Live guide</span> &nbsp; <span class="pill site">Do this on site</span></p>
+        </div>
+      </div>
+      <div class="tasks">
+        <article class="task">
+          <div class="letter">A</div>
+          <div>
+            <h3>Site analysis drawing</h3>
+            <div class="meta">Individual · heavyweight A2 landscape · freehand base, trace overlays, mixed media · brief 2.3.1.1</div>
+            <p>Draw a freehand black and white base drawing of the site and its setting, in pencil or fine liner, with freehand line weights and all conventional drawing standards. On consistently sized trace overlays, interpret it through your dossier research. Then transcribe your conclusions back onto the base, with graphs and keys.</p>
+          </div>
+          <div class="help"><div class="lbl">Help</div>
+            <a class="pill" href="#base">Base underlays to trace</a>
+            <a class="pill" href="contours.html">Reading the ground</a>
+            <a class="pill" href="sun.html">Sun, shadow and climate</a>
+            <a class="pill" href="model.html">A 1:100 plan of your area</a>
+          </div>
+        </article>
+        <article class="task">
+          <div class="letter">B</div>
+          <div>
+            <h3>Sequence of existing views</h3>
+            <div class="meta">Individual · 6 observational drawings, each with a detailed reflective description · brief 2.3.1.2</div>
+            <p>Key views at macro and micro scale, capturing materials, colours and textures. Mark each view's position and direction (the view vector) on your A2 drawing.</p>
+          </div>
+          <div class="help"><div class="lbl">Help</div>
+            <a class="pill" href="contours.html#street">Teeling Street elevation</a>
+            <a class="pill" href="#base">1:200 base for view vectors</a>
+            <span class="pill site">Walk Teeling Street, Abbey Terrace, Lord Edward Street</span>
+          </div>
+        </article>
+        <article class="task">
+          <div class="letter">C</div>
+          <div>
+            <h3>A3 site analysis research dossier</h3>
+            <div class="meta">Individual · bound A3 · on site, library and desktop research · brief 2.3.2</div>
+            <p>Not just information gathering. Every heading follows the same three steps: <b>A</b> the source information, <b>B</b> a succinct summary with a diagram, <b>C</b> your own conclusive reflection on it.</p>
+          </div>
+          <div class="help"><div class="lbl">Help</div>
+            <a class="pill" href="#dossier">The headings, with sources</a>
+            <a class="pill" href="sun.html#climate">Rainfall chart and wind rose</a>
+            <a class="pill" href="lidar.html">About the data</a>
+          </div>
+        </article>
+        <article class="task">
+          <div class="letter">D</div>
+          <div>
+            <h3>Group context model</h3>
+            <div class="meta">Individual task on a group model · in the studio · brief 2.3.3</div>
+            <p>Each of you is given one task on the class model of Ballymote town centre. Attention to detail and good craft. In Stage 5 your design model sits on it.</p>
+          </div>
+          <div class="help"><div class="lbl">Help</div>
+            <a class="pill" href="kit.html">The group context model kit</a>
+            <a class="pill" href="kit.html#tasks">One tile each</a>
+            <a class="pill" href="kit.html#assemble">3D assembly guide</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="analyse">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">02 · What to analyse</div>
+        <div>
+          <h2>Read the town through SDGs 11 and 13</h2>
+          <p>The brief asks how Ballymote can give everyone, especially women and children, older people and people with disabilities, safe, inclusive and accessible green and public space; protect its cultural and natural heritage; and reduce waste and greenhouse gas emissions. The analysis should be quantitative and qualitative, measurable and immeasurable. Each item below is from the brief (2.2.1), with where to start.</p>
+        </div>
+      </div>
+      <div class="matrix">
+        <div class="mcol"><h3>Form and space</h3><ul>
+          <li><span>Built form</span><span><a class="pill" href="kit.html#site">Building plan</a></span></li>
+          <li><span>Street patterns and public space</span><span><a class="pill" href="contours.html#read">The plan</a></span></li>
+          <li><span>Scale, heights, massing</span><span><a class="pill" href="contours.html#street">Street elevation</a><a class="pill" href="contours.html#measure">Sections</a></span></li>
+          <li><span>Surface textures, colours</span><span><span class="pill site">On site</span></span></li>
+          <li><span>Historical, cultural, religious and natural features</span><span><a class="pill" href="#dossier">Dossier sources</a></span></li>
+        </ul></div>
+        <div class="mcol"><h3>Movement</h3><ul>
+          <li><span>Mobility, routes, pathways, transport</span><span><span class="pill site">Count it on site</span></span></li>
+          <li><span>Sequence of movement near the site</span><span><span class="pill site">Walk it</span></span></li>
+          <li><span>Access for everyone: slopes and steps</span><span><a class="pill" href="contours.html#measure">Gradient tool</a></span></li>
+        </ul></div>
+        <div class="mcol"><h3>Climate</h3><ul>
+          <li><span>Light and shade</span><span><a class="pill" href="sun.html#sun">Sun and shadow</a></span></li>
+          <li><span>Prevailing wind, direction of rain</span><span><a class="pill" href="sun.html#climate">Wind and rain</a></span></li>
+          <li><span>Sun path and shadow cast</span><span><a class="pill" href="sun.html#sun">Sun path</a></span></li>
+          <li><span>Waste and GHG emissions</span><span><a class="pill" href="sun.html#micro">What to look for</a></span></li>
+        </ul></div>
+        <div class="mcol"><h3>The senses</h3><ul>
+          <li><span>Sights, sounds (soundscape), smells, textures</span><span><span class="pill site">On site</span><a class="pill" href="sun.html#micro">Microclimate</a></span></li>
+          <li><span>Noise: ambient and nuisance</span><span><span class="pill site">Record it</span></span></li>
+          <li><span>Views to and from the site, good and bad</span><span><a class="pill" href="contours.html#measure">Sections</a></span></li>
+        </ul></div>
+      </div>
+      <div class="callout" style="margin-top:22px">In your photographs, capture street composition, building characteristics, footpaths, roads, materials and texture. Question what defines the areas of activity: street furniture, passing vehicles, local businesses. Jan Gehl's point is the one to test: are Ballymote's streets built around cars, or around people?</div>
+    </div>
+  </section>
+
+  <section id="dossier">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">03 · The dossier</div>
+        <div>
+          <h2>The headings, and where to look</h2>
+          <p>From the brief (2.3.2). The headings are not exhaustive. For each one: the source, a summary with a diagram, your reflection.</p>
+        </div>
+      </div>
+      <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Heading</th><th>Start here</th></tr></thead>
+        <tbody>
+          <tr><td>Introduction to the site: shape, access, area, volume (height of adjacent buildings)</td><td>About 1,100 m² (brief: 1,103 m²), 67.9–69.3 m OD. Neighbouring heights: <a href="kit.html#site">building plan</a> and the <a href="kit.html#kit">building schedule</a> (CSV); <a href="contours.html#street">street elevation</a></td></tr>
+          <tr><td>The site and the wider town</td><td><a href="#base">1:1000 location underlay</a>; Ballymote's role as a Support Town and Town Centre First town</td></tr>
+          <tr><td>Sligo County Council: the Development Plan, REG-1, aspirations for the streets</td><td><a href="https://www.sligococo.ie/cdp/" target="_blank" rel="noopener">Sligo County Development Plan 2024–2030</a>: the Ballymote chapter, regeneration site REG-1, the Architectural Conservation Area</td></tr>
+          <tr><td>History and heritage</td><td><a href="https://www.buildingsofireland.ie/buildings-search/" target="_blank" rel="noopener">NIAH</a>; <a href="https://www.duchas.ie/en/cbes" target="_blank" rel="noopener">Dúchas, the Schools' Collection</a>; the castle, the friary, the <em>Book of Ballymote</em></td></tr>
+          <tr><td>Annotated aerial photographs: green and hardscape</td><td><a href="https://www.geohive.ie" target="_blank" rel="noopener">GeoHive</a> orthophotography</td></tr>
+          <tr><td>Annotated photographs of the site and buildings: features, SWOT</td><td>Your site visit</td></tr>
+          <tr><td>Historic mapping, 1829 to present</td><td><a href="https://www.geohive.ie" target="_blank" rel="noopener">GeoHive</a> historic 6-inch and 25-inch maps; present-day mapping. Same scale for every map.</td></tr>
+          <tr><td>Protected structures and significant heritage buildings</td><td>Record of Protected Structures (Development Plan); <a href="https://www.buildingsofireland.ie/buildings-search/" target="_blank" rel="noopener">NIAH</a></td></tr>
+          <tr><td>Land use: colour-code the uses of adjacent buildings</td><td>On site; the building <em>use</em> column in the schedule is a start (OpenStreetMap) but check every one</td></tr>
+          <tr><td>Mobility, movement, routes, pathways and transport (car, bicycle, pedestrian)</td><td>On site, counted at set times; the railway station; <a href="contours.html#measure">gradients</a></td></tr>
+          <tr><td>Environmental conditions: sun and shadow, wind and shelter, noise, rainfall statistics</td><td><a href="sun.html">Sun &amp; climate</a>: shadows with the buildings, Markree weather data, rainfall chart and wind rose; <a href="https://gis.epa.ie/EPAMaps/" target="_blank" rel="noopener">EPA maps</a> for noise and environment</td></tr>
+          <tr><td>Views to and from the site, good and bad</td><td>On site; <a href="contours.html#measure">sections</a> show what the ground and buildings block</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="small" style="margin-top:10px">Land registry mapping: <a href="https://www.landdirect.ie/pramap/" target="_blank" rel="noopener">Landdirect</a>. The brief's Sligo City links (Local Area Plan, Historic Towns Atlas: Sligo) are background for a regional market town; for Ballymote itself, use the County Development Plan.</p>
+    </div>
+  </section>
+
+  <section id="base">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">04 · Base drawings</div>
+        <div>
+          <h2>Underlays for task A</h2>
+          <p>Print these at 100% and trace over them. They're underlays, not finished drawings: your base drawing is drawn by you, freehand. Contours every 0.5 m from the 2011 lidar, buildings from OpenStreetMap, numbered as on the model kit.</p>
+        </div>
+      </div>
+      <div class="bases">
+        <a class="base" href="downloads/base/Ballymote_1-200_A2_site.pdf" download><img src="img/base/Ballymote_1-200_A2_site.png" alt="Preview of the 1:200 A2 site underlay" loading="lazy"><div><span class="ext">PDF · A2</span><strong>1:200 · the site and its neighbours</strong><span>90 × 70 m around REG-1: the junction, Teeling Street, Loftus Hall.</span></div></a>
+        <a class="base" href="downloads/base/Ballymote_1-500_A1_model_area.pdf" download><img src="img/base/Ballymote_1-500_A1_model_area.png" alt="Preview of the 1:500 A1 model area underlay" loading="lazy"><div><span class="ext">PDF · A1</span><strong>1:500 · the model area</strong><span>300 × 200 m of the town centre, the same area as the group context model.</span></div></a>
+        <a class="base" href="downloads/base/Ballymote_1-1000_A3_location.pdf" download><img src="img/base/Ballymote_1-1000_A3_location.png" alt="Preview of the 1:1000 A3 location underlay" loading="lazy"><div><span class="ext">PDF · A3</span><strong>1:1000 · location in the town</strong><span>The model area on A3, for the dossier and a key plan.</span></div></a>
+      </div>
+      <div class="two" style="margin-top:22px">
+        <div class="callout">Your A2 analysis drawing can be at 1:200 or 1:500: the 1:200 sheet shows the site in detail; the 1:500 sheet shows the town centre around it, which suits movement, land use and views. Ask your tutor which your group should use. Draw the view vectors for task B on the same sheet.</div>
+        <div class="callout">For the wider town, use <a href="https://www.geohive.ie" target="_blank" rel="noopener">GeoHive</a> or the Tailte Éireann map viewers. Check your scale: at 1:1000, 10 m on the ground is 10 mm on the sheet.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sdgs">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">05 · Sustainable Development Goals</div>
+        <div>
+          <h2>The goals behind the project</h2>
+          <p>Stage 2 reads the town through goals 11 and 13. The design stages add the rest. Use the questions to start your notes.</p>
+        </div>
+      </div>
+      <div class="sdgs">
+        <div class="sdg" style="--c:#FD9D24"><b>11</b><strong>Sustainable cities and communities</strong><span>Is the public space of Ballymote safe, inclusive and accessible for a child, a grandparent, a wheelchair user? What heritage should be protected?</span></div>
+        <div class="sdg" style="--c:#3F7E44"><b>13</b><strong>Climate action</strong><span>How do sun, wind and rain shape the street? Where do traffic, waste and heating add emissions, and what could a new building save?</span></div>
+        <div class="sdg" style="--c:#4C9F38"><b>3</b><strong>Good health and well-being</strong><span>What does a home and a community space need to be good for body and mind, across three generations?</span></div>
+        <div class="sdg" style="--c:#FCC30B"><b>7</b><strong>Affordable and clean energy</strong><span>Renewable energy and passive design for the home, the hall and the market (Stage 4 brief).</span></div>
+        <div class="sdg" style="--c:#DD1367"><b>10</b><strong>Reduced inequalities</strong><span>Who is the town designed for, and who is left out? What does a displaced family need to feel at home?</span></div>
+        <div class="sdg" style="--c:#BF8B2E"><b>12</b><strong>Responsible consumption and production</strong><span>What materials are already here? What does a farmers market do for local food and waste?</span></div>
+        <div class="sdg" style="--c:#56C02B"><b>15</b><strong>Life on land</strong><span>Every outdoor space should promote biodiversity. What grows here now, and what could?</span></div>
+        <div class="sdg" style="--c:#00689D"><b>16</b><strong>Peace, justice and strong institutions</strong><span>How can a building welcome people and bring a community together?</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="guides">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">06 · All guides</div>
+        <div>
+          <h2>On this site</h2>
+          <p>New pages open as each stage begins.</p>
+        </div>
+      </div>
+      <div class="pages">
+        <a class="pagecard" href="contours.html"><span class="st live">Live</span><strong>Reading contours</strong><span>Build the town in layers, read the ground, measure gradients and sections, draw the street elevation, follow water.</span></a>
+        <a class="pagecard" href="contour-game.html"><span class="st live">Live</span><strong>Plan to section</strong><span>A game: drag each section onto its contour plan, from simple landforms to cuts through Ballymote.</span></a>
+        <a class="pagecard" href="sun.html"><span class="st live">Live</span><strong>Sun and climate</strong><span>Shadows of the buildings on any day, hours of sun, sun path, wind, rain and the street's microclimate.</span></a>
+        <a class="pagecard" href="kit.html"><span class="st live">Live</span><strong>Group context model</strong><span>The town centre in laser-cut board: ground layers and building blocks, one tile per student, 3D assembly guide.</span></a>
+        <a class="pagecard" href="model.html"><span class="st live">Live</span><strong>Your model</strong><span>Pick your own square: a contour plan, laser sheets with the buildings, a 3D print or a CNC carving.</span></a>
+        <a class="pagecard" href="stage1.html"><span class="st live">Stage 1</span><strong>Dwelling</strong><span>The Stage 1 brief: a home for a multigenerational family on John Street, Sligo.</span></a>
+        <a class="pagecard" href="precedents.html"><span class="st live">Stage 3</span><strong>Precedent study</strong><span>The dwelling precedents by group, the analysis headings, parti diagrams.</span></a>
+        <a class="pagecard" href="concept.html"><span class="st live">Stage 4</span><strong>Concept and site strategy</strong><span>What a concept is, parti sheets, the intent helper, concept models.</span></a>
+        <a class="pagecard" href="design.html"><span class="st live">Stage 5</span><strong>Initial and developed design</strong><span>The programme, the schedule of accommodation, what to hand in, the portfolio.</span></a>
+        <a class="pagecard" href="advanced.html"><span class="st live">Advanced</span><strong>Advanced</strong><span>About the data, projection onto the model, and the scan pages when the town is scanned.</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="reading">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">07 · Reading</div>
+        <div>
+          <h2>Recommended reading</h2>
+          <p>From the Stage 2 brief.</p>
+        </div>
+      </div>
+      <ul class="reading">
+        <li>Gehl, J. (2010) <em>Cities for People</em>. Island Press.</li>
+        <li>Murphy, O. (2012) <em>Town: Origins, Morphology and Future</em>. Westport.</li>
+        <li>Farrelly, L. (2011) <em>Drawing for Urban Design</em>. Laurence King.</li>
+        <li>Baker, G. (1996) <em>Design Strategies in Architecture: An Approach to the Analysis of Form</em>. E &amp; FN Spon.</li>
+        <li>Ching, F. D. K. (2015) <em>Architecture: Form, Space, and Order</em> and <em>Architectural Graphics</em>. Wiley.</li>
+        <li>Unwin, S. (2000) <em>An Architecture Notebook</em> and (2014) <em>Analysing Architecture</em>. Routledge.</li>
+        <li>Zell, M. (2017) <em>The Architectural Drawing Course</em>. Thames &amp; Hudson.</li>
+        <li>Buxton, P. (2018) <em>Metric Handbook: Planning and Design Data</em>. Routledge.</li>
+        <li>Golden, Hensey, McNamee, Mannion and Sullivan (2021) <em>The Book of Sligo</em>. The Blue Raincoat Company.</li>
+        <li>Royal Danish Academy and UIA (2023) <em>An Architecture Guide to the UN 17 Sustainable Development Goals</em>, vols 1 and 2, and <em>A Map of Global Efforts</em>.</li>
+        <li><em>Architecture Ireland</em> (RIAI), including volume 329, "Towns".</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>ATU Sligo · Department of Architecture · ARCT06004 · 2026/27</span><span class="credit">Created by R McNally</span><span>Ballymote · Comm[unity] Spaces</span></div>
+</footer>
+
+<script src="js/sitepack.js"></script>
+<script src="js/splash.js"></script>
+</body>
+</html>

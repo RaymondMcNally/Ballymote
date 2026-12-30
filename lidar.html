@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ballymote · About the Data</title>
+<meta name="description" content="Where the ground and building data for Ballymote come from: the OPW 2011 lidar and OpenStreetMap, accuracy, limits and licences. ATU Sligo, ARCT06004.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/contours.css">
+<link rel="stylesheet" href="css/pages.css">
+<script src="js/access.js"></script>
+<style>
+  .nav-current{background:var(--paper);color:var(--ink)}
+  .tbl-wrap td,.tbl-wrap th{vertical-align:top}
+  .grp{font:500 .72rem var(--mono);color:var(--accent);white-space:nowrap}
+  .prov{font:500 .72rem var(--mono);color:var(--muted);margin-top:8px}
+
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">Ballymote <span>Advanced · About the data</span></a>
+    <nav aria-label="Pages">
+      <a href="index.html">Start here</a><a href="contours.html">Contours</a><a href="sun.html">Sun &amp; climate</a><a href="kit.html">Model kit</a><a href="model.html">Your model</a><a href="advanced.html">Advanced</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <div class="eyebrow">Advanced · About the data</div>
+      <h1>Where the town on this site <em>comes from</em>.</h1>
+      <p class="lede">Every plan, section, shadow and model on this website is built from two datasets: the ground from an airborne lidar survey flown for the OPW in 2011, and the buildings from OpenStreetMap, with their heights measured from the same lidar. Both are good, neither is perfect, and your site visit is where you check them.</p>
+    </div>
+    <dl class="spec">
+      <div><dt>Ground</dt><dd>OPW 2011 lidar, 2 m DTM</dd></div>
+      <div><dt>Levels</dt><dd>m OD Malin</dd></div>
+      <div><dt>Coordinates</dt><dd>ITM (EPSG:2157)</dd></div>
+      <div><dt>Model area SW corner</dt><dd>566012 E, 815622 N</dd></div>
+      <div><dt>Model area</dt><dd>300 × 200 m</dd></div>
+      <div><dt>Buildings</dt><dd>125, numbered</dd></div>
+    </dl>
+  </div>
+  <section id="ground">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">01 · The ground</div>
+        <div>
+          <h2>Lidar: a laser from the air</h2>
+          <p>A plane flew over Ballymote with a laser scanner, recording millions of points where the pulses hit the ground, roofs and trees. The points that hit the ground were kept and turned into a grid of levels every 2 m: the <strong>digital terrain model</strong> (DTM). The points on top of everything make the <strong>digital surface model</strong> (DSM).</p>
+        </div>
+      </div>
+      <div class="two">
+        <div class="prose">
+          <p><strong>Accuracy.</strong> On open ground airborne lidar is typically good to about ±0.15 m in height. Under buildings there are no ground points, so the level there is filled in from around them: don't read the contours inside a footprint.</p>
+          <p><strong>Resolution.</strong> One level every 2 m. A kerb, a step or a low wall is smaller than that, so it is smoothed out. On this website the 2 m grid is interpolated to 0.4 m for the models and 1 m for the plans: smoother, but no more detail.</p>
+          <p><strong>Date.</strong> 2011. Anything regraded since, like a new car park or a levelled garden, is not in it.</p>
+        </div>
+        <div class="prose">
+          <p><strong>Datum.</strong> Levels are metres above Ordnance Datum Malin, mean sea level at Malin Head: the same datum as Tailte Éireann maps and the County Council.</p>
+          <p><strong>Licence.</strong> Irish Public Sector Data, licensed under Creative Commons Attribution 4.0. Credit it on your drawings: "Ground levels: OPW 2011 lidar (CC BY 4.0)".</p>
+          <div class="callout">Check one level on site against something you know, like the spot height on a map or a benchmark on a wall. If it agrees to a few centimetres, trust the rest.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <section id="buildings">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">02 · The buildings</div>
+        <div>
+          <h2>Footprints and heights</h2>
+          <p>Building outlines come from <a href="https://www.openstreetmap.org/#map=18/54.0899/-8.5177" target="_blank" rel="noopener">OpenStreetMap</a>, drawn by volunteers from aerial photographs. Each one's height is the highest roof level the lidar found inside it (DSM), minus the ground around it (DTM).</p>
+        </div>
+      </div>
+      <div class="two">
+        <div class="prose">
+          <p><strong>Blocks, not buildings.</strong> A height is one number per footprint: the ridge or the top of the tallest part. Pitched roofs, chimneys, dormers and steps in the roofline are not in the data. That is the right level of detail for a context model; for your Stage 5 street elevations, measure and photograph the real façades.</p>
+          <p><strong>Estimated heights.</strong> Five buildings had no lidar roof and were given a default height. They are marked <em>est.</em> in the building schedule.</p>
+          <p><strong>Terraces.</strong> OpenStreetMap sometimes draws a terrace as one outline and sometimes as separate houses. Check plot boundaries on site and on the land registry map.</p>
+        </div>
+        <div class="prose">
+          <p><strong>The REG-1 site.</strong> In 2011 there were small buildings on the site; they have since been cleared and the site is grass behind a stone wall. They are left out of every model on this website.</p>
+          <p><strong>Use.</strong> The schedule's "use" column is from OpenStreetMap and often just says "Building". Your land use survey (dossier) is the real record.</p>
+          <p><strong>Licence.</strong> © OpenStreetMap contributors, Open Database Licence (ODbL). Credit it: "Buildings © OpenStreetMap contributors".</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <section id="files">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">03 · The files</div>
+        <div>
+          <h2>Use the data in your own software</h2>
+          <p>The same data, for QGIS, Rhino or a spreadsheet.</p>
+        </div>
+      </div>
+      <ul class="ticks">
+        <li><a href="data/buildings.json">buildings.json</a>: every footprint (metres from the model area's south-west corner, ITM 566012 E, 815622 N), number, use, ground and roof level.</li>
+        <li>The building schedule (CSV) and contour plan (DXF) from the <a href="kit.html#kit">Model kit</a> page, at the scale you choose.</li>
+        <li>A plan, laser kit or 3D print of your own square from <a href="model.html">Your model</a>.</li>
+        <li>The full lidar for Ireland: the <a href="https://opendata-geodata-gov-ie.hub.arcgis.com/apps/geodata-gov-ie::ie-gsi-open-topographic-lidar-data-ireland-itm-download-viewer/explore" target="_blank" rel="noopener">GSI open lidar download viewer</a>.</li>
+      </ul>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap"><span>ATU Sligo · Department of Architecture · ARCT06004 · 2026/27</span><span class="credit">Created by R McNally</span><a href="index.html">Start here →</a></div>
+</footer>
+
+</body>
+</html>

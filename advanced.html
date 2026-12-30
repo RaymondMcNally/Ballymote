@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ballymote Advanced</title>
+<meta name="description" content="About the data, projection onto the model, and the planned scan pages for Ballymote town centre. ATU Sligo, ARCT06004.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/contours.css">
+<link rel="stylesheet" href="css/pages.css">
+<script src="js/access.js"></script>
+<style>
+  .nav-current{background:var(--paper);color:var(--ink)}
+  .tbl-wrap td,.tbl-wrap th{vertical-align:top}
+  .grp{font:500 .72rem var(--mono);color:var(--accent);white-space:nowrap}
+  .prov{font:500 .72rem var(--mono);color:var(--muted);margin-top:8px}
+.adv{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}@media (max-width:760px){.adv{grid-template-columns:1fr}}.adv .need{font:500 .74rem var(--mono);color:var(--muted);margin-top:6px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">Ballymote <span>Advanced</span></a>
+    <nav aria-label="Pages">
+      <a href="index.html">Start here</a><a href="contours.html">Contours</a><a href="sun.html">Sun &amp; climate</a><a href="kit.html">Model kit</a><a href="model.html">Your model</a><a href="advanced.html" class="nav-current" aria-current="page">Advanced</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <div class="eyebrow">Ballymote · beyond Stage 2</div>
+      <h1>Advanced.</h1>
+      <p class="lede">Where the data comes from and how good it is, projecting drawings onto the group context model, and, once the town has been scanned, a photoreal 3D model you can cut sections through. You don't need these to hand in Stage 2: everything can be made from <a href="contours.html">Contours</a>, <a href="sun.html">Sun &amp; climate</a>, the <a href="kit.html">Model kit</a> and <a href="model.html">Your model</a>.</p>
+    </div>
+  </div>
+  <section>
+    <div class="wrap">
+      <div class="adv">
+        <a class="pagecard" href="lidar.html"><span class="st live">Data</span><strong>About the data</strong><span>The ground from the OPW's 2011 airborne lidar, the buildings from OpenStreetMap with heights from the same lidar: what they are, how accurate, what is missing, and the licences.</span><span class="need">Useful for: your dossier, and checking what you see on site</span></a>
+        <a class="pagecard" href="project.html"><span class="st live">Workshop</span><strong>Projection</strong><span>Project contours, shadows, slopes, GIS layers from QGIS or ArcGIS and your own drawings onto the group context model from a projector above it.</span><span class="need">Useful for: crits and reviews; staff set it up</span></a>
+        <a class="pagecard" href="splat.html"><span class="st soon">Planned</span><strong>Gaussian splat</strong><span>A photoreal 3D model of the town centre from a drone scan, when it has been flown.</span><span class="need">Opens when the scan is ready</span></a>
+        <a class="pagecard" href="sections.html"><span class="st soon">Planned</span><strong>Sections through the scan</strong><span>Cut the scan along any line and draw a section with the real façades, trees and walls. Until then, the <a href="contours.html#measure">section tool</a> cuts the ground and the building blocks.</span><span class="need">Opens when the scan is ready</span></a>
+      </div>
+    </div>
+  </section>
+  <section id="reuse">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">For staff · Reuse</div>
+        <div>
+          <h2>Remaking the data</h2>
+          <p>Everything on this site is built from <code>data/site.json</code>, <code>data/dem.json</code> and <code>data/buildings.json</code>. They come from the <em>As Water Arrives</em> town data (the SligoTown_Site_Models repository, <code>data/towns/ballymote</code>) with one script; the base underlays come from a second.</p>
+        </div>
+      </div>
+      <div class="two">
+        <div>
+<pre>pip install numpy scipy shapely pyproj pillow matplotlib
+python3 tools/make_ballymote.py path/to/SligoTown_Site_Models/data/towns/ballymote
+python3 tools/make_base_ballymote.py</pre>
+          <p class="small">Download: <a href="tools/make_ballymote.py" download>make_ballymote.py</a> · <a href="tools/make_base_ballymote.py" download>make_base_ballymote.py</a></p>
+        </div>
+        <div>
+          <p class="small">The model area (300 × 200 m), the REG-1 outline and the names of the friary, church and Loftus Hall are set at the top of <code>make_ballymote.py</code>. Move the area there for another site in the town, or point it at another <em>Beyond Sligo</em> town. Buildings whose centre falls inside the REG-1 outline are left out, because they were demolished after the 2011 survey.</p>
+          <div class="callout">The site outline was traced from the Stage 2 brief's aerial photograph and comes out at about 1,070 m² against the brief's 1,103 m². If you have the land registry boundary as GeoJSON or DXF, replace <code>SITE</code> in the script with it.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap"><span>ATU Sligo · Department of Architecture · ARCT06004 · 2026/27</span><span class="credit">Created by R McNally</span><a href="index.html">Start here →</a></div>
+</footer>
+
+</body>
+</html>
